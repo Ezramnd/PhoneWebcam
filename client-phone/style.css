@@ -1,0 +1,14 @@
+body{
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #202124;
+    color: white;
+}
+
+video{
+    width: 90%;
+    max-width: 700px;
+    border-radius: 10px;
+    margin-top: 20px;
+    background: black;
+}
