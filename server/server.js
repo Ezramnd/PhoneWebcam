@@ -1,13 +1,16 @@
-const http = require('http');
+const http = require("http");
+const https = require('https');
 const { Server } = require("socket.io");
 require('dotenv').config();
 
 const app = require('./app');
-const server = http.createServer(app);
+const sslOptions = require('./config/https');
+const httpserver = http.createServer(app);
+const httpsServer = https.createServer(sslOptions, app);
 
-const io = new Server(server, {
+const io = new Server(httpsServer, {
   cors: {
-    origin: '192.168.1.104',
+    origin: '*',
   },
 });
 
@@ -19,8 +22,14 @@ io.on("connection", (socket) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.HTTP_PORT || 3000;
+const HTTPS_PORT = process.env.HTTPS_PORT || 3443;
 
-server.listen(PORT, () => {
-  console.log(`Server is running on origin:${PORT}`);
+httpserver.listen(PORT, () => {
+  console.log(`HTTP Server:${PORT}`);
 });
+
+httpsServer.listen(HTTPS_PORT, () => {
+  console.log(`HTTPS Server:${HTTPS_PORT}`);
+});
+
